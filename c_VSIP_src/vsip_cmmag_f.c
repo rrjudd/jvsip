@@ -30,7 +30,7 @@ void (vsip_cmmag_f)(
     vsip_scalar_f *ap0_r = ap_r,
                   *rp0_r = rp_r;
     vsip_scalar_f *ap0_i = ap_i;
-    vsip_scalar_f s,ss;
+    vsip_scalar_f re,im,s;
     /* pick direction dependent on output */
     if(r->row_stride < r->col_stride){
            n_mj = r->row_length; n_mn = r->col_length;
@@ -49,12 +49,14 @@ void (vsip_cmmag_f)(
     while(n_mn-- > 0){
        vsip_length n = n_mj;
        while(n-- >0){
-          s  = ((*ap_r > 0) ? *ap_r: -*ap_r) + ((*ap_i >0) ? *ap_i: -*ap_i);
-          ss = s * s;
-          if(ss == 0){
+          re = (*ap_r > 0) ? *ap_r : -*ap_r;
+          im = (*ap_i > 0) ? *ap_i : -*ap_i;
+          s = (re > im) ? re : im;
+          if(s == 0){
               *rp_r = 0;
           } else {
-              *rp_r = s * (vsip_scalar_f)sqrt((*ap_r * *ap_r)/ss + (*ap_i * *ap_i)/ss);
+              re /= s; im /= s;
+              *rp_r = s * (vsip_scalar_f)sqrt(re * re + im * im);
           }
           rp_r += rst_mj;
           ap_i += ast_mj; ap_r += ast_mj;
