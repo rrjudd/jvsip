@@ -30,7 +30,7 @@ static void mcloneview_si(void){
       vsip_block_si         *b = vsip_blockcreate_si(100,VSIP_MEM_NONE);
       vsip_mview_si         *v = vsip_mbind_si(b,o,cs,m,rs,n);
       vsip_mview_si        *sv = vsip_mcloneview_si(v);
-      vsip_scalar_si chk = 0;
+      double chk = 0;
       int i,j;
       for(i=0; i< (int)m; i++)
          for(j=0; j< (int)n; j++)

@@ -34,7 +34,7 @@ static void tsubview_uc(void){
       vsip_index           szi = 2, syi = 1, sxi = 0;
       vsip_length          szl = 2, syl = 3, sxl = 3;
       vsip_tview_uc        *sv = vsip_tsubview_uc(v,szi,syi,sxi,szl,syl,sxl);
-      vsip_scalar_uc chk = 0;
+      double chk = 0;
       int i,j,k;
       for(i=0; i< (int)zl; i++)
          for(j=0; j< (int)yl; j++)

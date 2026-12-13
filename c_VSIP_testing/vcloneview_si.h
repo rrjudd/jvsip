@@ -21,7 +21,7 @@ static void vcloneview_si(void){
       vsip_block_si        *b = vsip_blockcreate_si(100,VSIP_MEM_NONE);
       vsip_vview_si        *v = vsip_vbind_si(b,o,s,n);
       vsip_vview_si       *sv = vsip_vcloneview_si(v);
-      vsip_scalar_si chk = 0;
+      double chk = 0;
       int i;
       for(i=0; i< (int)n; i++)
            vsip_vput_si(v,i,data[i]);

@@ -30,7 +30,7 @@ static void row_col_view_uc(void){
       vsip_block_uc         *b = vsip_blockcreate_uc(100,VSIP_MEM_NONE);
       vsip_mview_uc         *v = vsip_mbind_uc(b,o,cs,m,rs,n);
       vsip_vview_uc         *sv;
-      vsip_scalar_uc chk = 0;
+      double chk = 0;
       int i,j;
       for(i=0; i< (int)m; i++)
          for(j=0; j< (int)n; j++)

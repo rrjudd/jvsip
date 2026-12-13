@@ -32,7 +32,7 @@ static void msubview_si(void){
       vsip_index           si = 2, sj = 1;
       vsip_length          sm = 5, sn = 3;
       vsip_mview_si        *sv = vsip_msubview_si(v,si,sj,sm,sn);
-      vsip_scalar_si chk = 0;
+      double chk = 0;
       int i,j;
       for(i=0; i< (int)m; i++)
          for(j=0; j< (int)n; j++)
