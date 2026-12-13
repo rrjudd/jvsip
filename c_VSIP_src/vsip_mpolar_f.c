@@ -52,7 +52,7 @@ void vsip_mpolar_f(const vsip_cmview_f* a, const vsip_mview_f* r, const vsip_mvi
          vpolar_f(&av,&rv,&tv);
       }
    } else {
-      for(i=0; i < a->col_length; i++){
+      for(i=0; i < a->row_length; i++){
          VI_mcolview_f(r,i,&rv); VI_mcolview_f(t,i,&tv);VI_cmcolview_f(a,i,&av);
          vpolar_f(&av,&rv,&tv);
       }

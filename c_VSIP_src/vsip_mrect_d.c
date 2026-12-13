@@ -42,7 +42,7 @@ void vsip_mrect_d( const vsip_mview_d* r, const vsip_mview_d *t, const vsip_cmvi
          vrect_d(&rv,&tv,&av);
       }
    } else {
-      for(i=0; i < a->col_length; i++){
+      for(i=0; i < a->row_length; i++){
          VI_mcolview_d(r,i,&rv); VI_mcolview_d(t,i,&tv);VI_cmcolview_d(a,i,&av);
          vrect_d(&rv,&tv,&av);
       }

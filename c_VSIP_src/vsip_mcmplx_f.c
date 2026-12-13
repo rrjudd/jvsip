@@ -47,7 +47,7 @@ void vsip_mcmplx_f(const vsip_mview_f* a, const vsip_mview_f* b, const vsip_cmvi
             vcmplx_f(&av,&bv,&rv);
         }
     } else {
-        for(i=0; i < a->col_length; i++){
+        for(i=0; i < a->row_length; i++){
             VI_mcolview_f(a,i,&av); VI_mcolview_f(b,i,&bv);VI_cmcolview_f(r,i,&rv);
             vcmplx_f(&av,&bv,&rv);
         }
