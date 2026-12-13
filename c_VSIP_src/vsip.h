@@ -281,6 +281,18 @@ typedef struct { vsip_scalar_vi kernel_len; vsip_symmetry symm; vsip_scalar_vi i
 typedef struct { vsip_scalar_vi kernel_len; vsip_symmetry symm; vsip_scalar_vi in_len; vsip_scalar_vi out_len; vsip_length decimation; vsip_obj_state state; } vsip_rcfir_attr;
 typedef struct { vsip_scalar_vi ref_len; vsip_scalar_vi data_len; vsip_support_region support; vsip_scalar_vi lag_len; } vsip_corr1d_attr;
 typedef struct { vsip_scalar_vi kernel_len; vsip_symmetry symm; vsip_scalar_vi data_len; vsip_support_region support; vsip_scalar_vi out_len; int decimation; } vsip_conv1d_attr;
+typedef vsip_fir_attr vsip_fir_attr_f;
+typedef vsip_fir_attr vsip_fir_attr_d;
+typedef vsip_cfir_attr vsip_cfir_attr_f;
+typedef vsip_cfir_attr vsip_cfir_attr_d;
+typedef vsip_rcfir_attr vsip_rcfir_attr_f;
+typedef vsip_rcfir_attr vsip_rcfir_attr_d;
+typedef vsip_corr1d_attr vsip_corr1d_attr_f;
+typedef vsip_corr1d_attr vsip_corr1d_attr_d;
+typedef vsip_corr1d_attr vsip_ccorr1d_attr_f;
+typedef vsip_corr1d_attr vsip_ccorr1d_attr_d;
+typedef vsip_conv1d_attr vsip_conv1d_attr_f;
+typedef vsip_conv1d_attr vsip_conv1d_attr_d;
 vsip_block_bl* vsip_blockbind_bl ( vsip_scalar_bl * const, vsip_length, vsip_memory_hint ) ;
 vsip_block_bl* vsip_blockcreate_bl ( vsip_length, vsip_memory_hint ) ;
 vsip_block_bl* vsip_mdestroy_bl ( vsip_mview_bl* ) ;
