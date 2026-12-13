@@ -57,7 +57,7 @@ static void vrandu_d(
             state->X1++;
             state->X2++;
          }
-         *rp  = (vsip_scalar_d)itemp/4294967296.0;
+         *rp  = ((vsip_scalar_d)itemp + 0.5)/4294967296.0;
          rp   += rst;
       }
    }
