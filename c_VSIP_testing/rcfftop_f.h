@@ -34,8 +34,8 @@ static void rcfftop_f(void)
       vsip_vview_f  *xnr = vsip_vrealview_f(xn);
       vsip_vview_f  *xni = vsip_vimagview_f(xn);
       vsip_cvputstride_f(xc,-1);
-      vsip_vputoffset_f(xnr,1);
-      vsip_vputoffset_f(xni,1);
+      vsip_vputoffset_f(xnr,vsip_vgetoffset_f(xnr) + vsip_vgetstride_f(xnr));
+      vsip_vputoffset_f(xni,vsip_vgetoffset_f(xni) + vsip_vgetstride_f(xni));
       vsip_cvputoffset_f(xn,1);
       vsip_vramp_f(0,1,ramp);
       
