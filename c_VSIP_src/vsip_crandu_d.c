@@ -39,7 +39,7 @@ vsip_cscalar_d vsip_crandu_d(
          state->X1++;
          state->X2++;
       }
-      real  = (vsip_scalar_d)itemp/4294967296.0;
+      real  = ((vsip_scalar_d)itemp + 0.5)/4294967296.0;
       state->X  = state->X * state->a + state->c;
       state->X1 = state->X1 * state->a1 + state->c1;
       itemp     = state->X - state->X1;
@@ -47,7 +47,7 @@ vsip_cscalar_d vsip_crandu_d(
          state->X1++;
          state->X2++;
       } 
-      imag  = (vsip_scalar_d)itemp/16777216.0;
+      imag  = ((vsip_scalar_d)itemp + 0.5)/4294967296.0;
    }
    return vsip_cmplx_d(real,imag);
 }
