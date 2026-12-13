@@ -12,6 +12,7 @@
 **********************************************************************/
 /* $Id: vreal_f.h,v 2.0 2003/02/22 15:23:30 judd Exp $ */
 #include"VU_vprintm_f.include"
+#include"VU_cvprintm_f.include"
 static void vreal_f(void){
    printf("********\nTEST vreal_f\n");
    {
