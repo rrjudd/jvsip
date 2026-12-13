@@ -49,7 +49,7 @@ int kw_init(kw_obj* kw, param_obj* param){
      if(!kw->m_gram) retval++;
      kw->rcfftm = vsip_rcfftmop_create_f(Nsens,Nts,1,VSIP_ROW,0,0);
      if(!kw->rcfftm) retval++;
-     kw->ccfftm = vsip_ccfftmip_create_f(Nsens,Nfreq,VSIP_FFT_FWD,1,VSIP_COL,0,0);
+     kw->ccfftm = vsip_ccfftmip_create_f(Nsens,Nfreq,1,VSIP_FFT_FWD,VSIP_COL,0,0);
      if(!kw->ccfftm) retval++;
      kw->ts_taper   = vsip_vcreate_hanning_f(Nts,0);
      if(!kw->ts_taper) retval++;

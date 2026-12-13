@@ -15,7 +15,7 @@ class Kw(object):
         self.rm_freq=vsip.realview(self.cm_freq)
         self.m_gram=vsip.create('mview_d',(Nsens,Nfreq,col,mem))
         self.rcfftm=vsip.create('rcfftmop_d',(Nsens,Nts,1,row,0,0))
-        self.ccfftm=vsip.create('ccfftmip_d',(Nsens,Nfreq,fftfwd,1,col,0,0))
+        self.ccfftm=vsip.create('ccfftmip_d',(Nsens,Nfreq,1,fftfwd,col,0,0))
         self.ts_taper=vsip.create('hanning_d',(Nts,0))
         self.array_taper=vsip.create('hanning_d',(Nsens,0));
 
