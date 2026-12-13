@@ -70,9 +70,9 @@ static void cmprod3_d(void){
      else
          printf("correct\n");
      { /* ccc */
-         vsip_cmview_d *a1 = vsip_cmcreate_d(4,4,VSIP_COL,VSIP_MEM_NONE);
-         vsip_cmview_d *b1 = vsip_cmcreate_d(4,8,VSIP_COL,VSIP_MEM_NONE);
-         vsip_cmview_d *c1 = vsip_cmcreate_d(4,8,VSIP_COL,VSIP_MEM_NONE);
+         vsip_cmview_d *a1 = vsip_cmcreate_d(3,3,VSIP_COL,VSIP_MEM_NONE);
+         vsip_cmview_d *b1 = vsip_cmcreate_d(3,8,VSIP_COL,VSIP_MEM_NONE);
+         vsip_cmview_d *c1 = vsip_cmcreate_d(3,8,VSIP_COL,VSIP_MEM_NONE);
          vsip_cmcopy_d_d(a,a1);
          vsip_cmcopy_d_d(b,b1);
          vsip_cmprod3_d(a1,b1,c1);
@@ -88,9 +88,9 @@ static void cmprod3_d(void){
          vsip_cmalldestroy_d(c1);
      }
      { /* ccr */
-         vsip_cmview_d *a1 = vsip_cmcreate_d(4,4,VSIP_COL,VSIP_MEM_NONE);
-         vsip_cmview_d *b1 = vsip_cmcreate_d(4,8,VSIP_COL,VSIP_MEM_NONE);
-         vsip_cmview_d *c1 = vsip_cmcreate_d(4,8,VSIP_ROW,VSIP_MEM_NONE);
+         vsip_cmview_d *a1 = vsip_cmcreate_d(3,3,VSIP_COL,VSIP_MEM_NONE);
+         vsip_cmview_d *b1 = vsip_cmcreate_d(3,8,VSIP_COL,VSIP_MEM_NONE);
+         vsip_cmview_d *c1 = vsip_cmcreate_d(3,8,VSIP_ROW,VSIP_MEM_NONE);
          vsip_cmcopy_d_d(a,a1);
          vsip_cmcopy_d_d(b,b1);
          vsip_cmprod3_d(a1,b1,c1);
@@ -106,9 +106,9 @@ static void cmprod3_d(void){
          vsip_cmalldestroy_d(c1);
      }
      { /* crc */
-         vsip_cmview_d *a1 = vsip_cmcreate_d(4,4,VSIP_COL,VSIP_MEM_NONE);
-         vsip_cmview_d *b1 = vsip_cmcreate_d(4,8,VSIP_ROW,VSIP_MEM_NONE);
-         vsip_cmview_d *c1 = vsip_cmcreate_d(4,8,VSIP_COL,VSIP_MEM_NONE);
+         vsip_cmview_d *a1 = vsip_cmcreate_d(3,3,VSIP_COL,VSIP_MEM_NONE);
+         vsip_cmview_d *b1 = vsip_cmcreate_d(3,8,VSIP_ROW,VSIP_MEM_NONE);
+         vsip_cmview_d *c1 = vsip_cmcreate_d(3,8,VSIP_COL,VSIP_MEM_NONE);
          vsip_cmcopy_d_d(a,a1);
          vsip_cmcopy_d_d(b,b1);
          vsip_cmprod3_d(a1,b1,c1);
@@ -124,9 +124,9 @@ static void cmprod3_d(void){
          vsip_cmalldestroy_d(c1);
      }
      { /* crr */
-         vsip_cmview_d *a1 = vsip_cmcreate_d(4,4,VSIP_COL,VSIP_MEM_NONE);
-         vsip_cmview_d *b1 = vsip_cmcreate_d(4,8,VSIP_ROW,VSIP_MEM_NONE);
-         vsip_cmview_d *c1 = vsip_cmcreate_d(4,8,VSIP_ROW,VSIP_MEM_NONE);
+         vsip_cmview_d *a1 = vsip_cmcreate_d(3,3,VSIP_COL,VSIP_MEM_NONE);
+         vsip_cmview_d *b1 = vsip_cmcreate_d(3,8,VSIP_ROW,VSIP_MEM_NONE);
+         vsip_cmview_d *c1 = vsip_cmcreate_d(3,8,VSIP_ROW,VSIP_MEM_NONE);
          vsip_cmcopy_d_d(a,a1);
          vsip_cmcopy_d_d(b,b1);
          vsip_cmprod3_d(a1,b1,c1);
@@ -142,9 +142,9 @@ static void cmprod3_d(void){
          vsip_cmalldestroy_d(c1);
      }
      { /* rcc */
-         vsip_cmview_d *a1 = vsip_cmcreate_d(4,4,VSIP_ROW,VSIP_MEM_NONE);
-         vsip_cmview_d *b1 = vsip_cmcreate_d(4,8,VSIP_COL,VSIP_MEM_NONE);
-         vsip_cmview_d *c1 = vsip_cmcreate_d(4,8,VSIP_COL,VSIP_MEM_NONE);
+         vsip_cmview_d *a1 = vsip_cmcreate_d(3,3,VSIP_ROW,VSIP_MEM_NONE);
+         vsip_cmview_d *b1 = vsip_cmcreate_d(3,8,VSIP_COL,VSIP_MEM_NONE);
+         vsip_cmview_d *c1 = vsip_cmcreate_d(3,8,VSIP_COL,VSIP_MEM_NONE);
          vsip_cmcopy_d_d(a,a1);
          vsip_cmcopy_d_d(b,b1);
          vsip_cmprod3_d(a1,b1,c1);
@@ -160,9 +160,9 @@ static void cmprod3_d(void){
          vsip_cmalldestroy_d(c1);
      }
      { /* rcr */
-         vsip_cmview_d *a1 = vsip_cmcreate_d(4,4,VSIP_ROW,VSIP_MEM_NONE);
-         vsip_cmview_d *b1 = vsip_cmcreate_d(4,8,VSIP_COL,VSIP_MEM_NONE);
-         vsip_cmview_d *c1 = vsip_cmcreate_d(4,8,VSIP_ROW,VSIP_MEM_NONE);
+         vsip_cmview_d *a1 = vsip_cmcreate_d(3,3,VSIP_ROW,VSIP_MEM_NONE);
+         vsip_cmview_d *b1 = vsip_cmcreate_d(3,8,VSIP_COL,VSIP_MEM_NONE);
+         vsip_cmview_d *c1 = vsip_cmcreate_d(3,8,VSIP_ROW,VSIP_MEM_NONE);
          vsip_cmcopy_d_d(a,a1);
          vsip_cmcopy_d_d(b,b1);
          vsip_cmprod3_d(a1,b1,c1);
@@ -178,9 +178,9 @@ static void cmprod3_d(void){
          vsip_cmalldestroy_d(c1);
      }
      { /* rrc */
-         vsip_cmview_d *a1 = vsip_cmcreate_d(4,4,VSIP_ROW,VSIP_MEM_NONE);
-         vsip_cmview_d *b1 = vsip_cmcreate_d(4,8,VSIP_ROW,VSIP_MEM_NONE);
-         vsip_cmview_d *c1 = vsip_cmcreate_d(4,8,VSIP_COL,VSIP_MEM_NONE);
+         vsip_cmview_d *a1 = vsip_cmcreate_d(3,3,VSIP_ROW,VSIP_MEM_NONE);
+         vsip_cmview_d *b1 = vsip_cmcreate_d(3,8,VSIP_ROW,VSIP_MEM_NONE);
+         vsip_cmview_d *c1 = vsip_cmcreate_d(3,8,VSIP_COL,VSIP_MEM_NONE);
          vsip_cmcopy_d_d(a,a1);
          vsip_cmcopy_d_d(b,b1);
          vsip_cmprod3_d(a1,b1,c1);
@@ -196,9 +196,9 @@ static void cmprod3_d(void){
          vsip_cmalldestroy_d(c1);
      }
      { /* rrr */
-         vsip_cmview_d *a1 = vsip_cmcreate_d(4,4,VSIP_ROW,VSIP_MEM_NONE);
-         vsip_cmview_d *b1 = vsip_cmcreate_d(4,8,VSIP_ROW,VSIP_MEM_NONE);
-         vsip_cmview_d *c1 = vsip_cmcreate_d(4,8,VSIP_ROW,VSIP_MEM_NONE);
+         vsip_cmview_d *a1 = vsip_cmcreate_d(3,3,VSIP_ROW,VSIP_MEM_NONE);
+         vsip_cmview_d *b1 = vsip_cmcreate_d(3,8,VSIP_ROW,VSIP_MEM_NONE);
+         vsip_cmview_d *c1 = vsip_cmcreate_d(3,8,VSIP_ROW,VSIP_MEM_NONE);
          vsip_cmcopy_d_d(a,a1);
          vsip_cmcopy_d_d(b,b1);
          vsip_cmprod3_d(a1,b1,c1);
