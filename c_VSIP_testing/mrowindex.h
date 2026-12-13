@@ -17,7 +17,7 @@ static void mrowindex(void){
       vsip_scalar_vi a_r = 2;
       vsip_scalar_vi a_c = 3;
       vsip_scalar_mi a   = vsip_matindex(a_r,a_c);
-      vsip_scalar_vi row = vsip_rowindex(a);
+      vsip_scalar_vi row = vsip_mrowindex(a);
       printf(" %u = vsip_mrowindex((%2u,%2u))\n",(unsigned)row,(unsigned)a.r,(unsigned)a.c);
       ((row == a_r)) ?
                  printf("correct\n") : printf("error\n");
