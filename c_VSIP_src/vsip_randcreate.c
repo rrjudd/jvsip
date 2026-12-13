@@ -75,8 +75,20 @@ vsip_randstate* vsip_randcreate(
          359, 367, 373, 379, 383, 389, 397, 401, 409, 419,
          421, 431, 433, 439, 443, 449, 457, 461, 463, 467,
          479, 487, 491, 499, 503, 509, 521, 523, 541, 547}; /* 100 prime numbers */
-    vsip_scalar_ue32 c1 = c[id-1];
-    if(id > 1) { 
+    vsip_scalar_ue32 c1;
+    if(id <= 100) {
+      c1 = c[id-1];
+    } else { /* id-th odd prime; continue past the table by trial division */
+      vsip_index n = 100;
+      c1 = c[99];
+      while(n < id) {
+         vsip_scalar_ue32 d = 3;
+         c1 += 2;
+         while(d <= c1/d && (c1 % d) != 0) d += 2;
+         if(d > c1/d) n++;
+      }
+    }
+    if(id > 1) {
       vsip_scalar_ue32 a0 = A0,
                        c0 = C0;
       vsip_scalar_ue32 mask = 1;
