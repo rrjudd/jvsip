@@ -70,11 +70,11 @@
        printf("index equals \n"); VU_vprintm_mi("1",index);
        printf("right answer \n"); VU_vprintm_mi("1",ans1);
        c1 = vsip_vget_mi(index,VSIP_MEM_NONE); c2 = vsip_vget_mi(ans1,VSIP_MEM_NONE);
-       if((vsip_rowindex(c1)-vsip_rowindex(c2))){
+       if((vsip_mrowindex(c1)-vsip_mrowindex(c2))){
            printf("row index error\n");
            crct = VSIP_FALSE;
        }
-       if((vsip_colindex(c1)-vsip_colindex(c2))){
+       if((vsip_mcolindex(c1)-vsip_mcolindex(c2))){
            printf("column index error\n");
            crct = VSIP_FALSE;
        }
@@ -98,8 +98,8 @@
        { int ckr=0, ckc=0;
          for(i=0; i<6; i++){
              c1 = vsip_vget_mi(index,i); c2 = vsip_vget_mi(ans2,i);
-             if((vsip_rowindex(c1)-vsip_rowindex(c2))) ckr++;
-             if((vsip_colindex(c1)-vsip_colindex(c2))) ckc++;
+             if((vsip_mrowindex(c1)-vsip_mrowindex(c2))) ckr++;
+             if((vsip_mcolindex(c1)-vsip_mcolindex(c2))) ckc++;
          }
          if(ckr != 0){
             printf("row index error\n");
@@ -128,8 +128,8 @@
        { int ckr=0, ckc=0;
          for(i=0; i<6; i++){
              c1 = vsip_vget_mi(index,i); c2 = vsip_vget_mi(ans2_1,i);
-             if((vsip_rowindex(c1)-vsip_rowindex(c2))) ckr++;
-             if((vsip_colindex(c1)-vsip_colindex(c2))) ckc++;
+             if((vsip_mrowindex(c1)-vsip_mrowindex(c2))) ckr++;
+             if((vsip_mcolindex(c1)-vsip_mcolindex(c2))) ckc++;
          }
          if(ckr != 0){
             printf("row index error\n");

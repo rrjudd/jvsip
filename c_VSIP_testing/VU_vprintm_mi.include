@@ -14,8 +14,8 @@ static void VU_vprintm_mi(char s[], vsip_vview_mi *X) {
     printf("[\n");
     for(vi=0; vi<L; vi++){
       x=vsip_vget_mi(X,vi);
-      printf(format,vsip_rowindex(x),
-                    vsip_colindex(x),";");
+      printf(format,vsip_mrowindex(x),
+                    vsip_mcolindex(x),";");
     }
     printf("];\n");
     return;

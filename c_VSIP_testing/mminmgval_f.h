@@ -31,12 +31,12 @@ static void mminmgval_f(void){
      val = vsip_mminmgval_f(a,&index);
      printf("val = vsip_mminmgval_f(a,index)\n matrix a = \n");VU_mprintm_f("8.6",a);
      printf("val = %f\n",val); 
-     printf("index = (%ld, %ld)\n",vsip_colindex(index),vsip_rowindex(index));
+     printf("index = (%ld, %ld)\n",vsip_mcolindex(index),vsip_mrowindex(index));
      if(fabs(0 - val) > .0001) printf("value error\n");
      else
         printf("value correct\n");
-     if((vsip_colindex(index) != vsip_colindex(ind_ans)) ||
-        (vsip_rowindex(index) != vsip_rowindex(ind_ans)))
+     if((vsip_mcolindex(index) != vsip_mcolindex(ind_ans)) ||
+        (vsip_mrowindex(index) != vsip_mrowindex(ind_ans)))
         printf("index error\n");
      else
         printf("index correct\n");
@@ -45,13 +45,13 @@ static void mminmgval_f(void){
      val = vsip_mminmgval_f(b,&index);
      printf("val = vsip_mminmgval_f(b,index)\n matrix b = \n");VU_mprintm_f("8.6",b);
      printf("val = %f\n",val); 
-     printf("index = (%ld, %ld)\n",vsip_colindex(index),vsip_rowindex(index));
+     printf("index = (%ld, %ld)\n",vsip_mcolindex(index),vsip_mrowindex(index));
      if(fabs(0 - val) > .0001)
         printf("value error\n");
      else
         printf("value correct\n");
-     if((vsip_colindex(index) != vsip_colindex(ind_ans)) ||
-        (vsip_rowindex(index) != vsip_rowindex(ind_ans)))
+     if((vsip_mcolindex(index) != vsip_mcolindex(ind_ans)) ||
+        (vsip_mrowindex(index) != vsip_mrowindex(ind_ans)))
         printf("index error\n");
      else
         printf("index correct\n");

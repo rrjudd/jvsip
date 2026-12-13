@@ -17,7 +17,7 @@ static void mcolindex(void){
       vsip_scalar_vi a_r = 2;
       vsip_scalar_vi a_c = 3;
       vsip_scalar_mi a  = vsip_matindex(a_r,a_c);
-      vsip_scalar_vi col  = vsip_colindex(a);
+      vsip_scalar_vi col  = vsip_mcolindex(a);
       printf(" %u = vsip_mcolindex((%2u,%2u))\n",(unsigned)col,(unsigned)a.r,(unsigned)a.c);
       ((col == a_c) ) ?
                  printf("correct\n") : printf("error\n");

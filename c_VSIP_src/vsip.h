@@ -678,6 +678,8 @@ vsip_scalar_uc vsip_tget_uc ( const vsip_tview_uc*, vsip_index, vsip_index, vsip
 vsip_scalar_uc vsip_vget_uc ( const vsip_vview_uc*, vsip_index ) ;
 vsip_scalar_uc vsip_vsumval_uc ( const vsip_vview_uc* ) ;
 vsip_scalar_vi vsip_msumval_bl ( const vsip_mview_bl* ) ;
+vsip_scalar_vi vsip_mcolindex ( vsip_scalar_mi ) ;
+vsip_scalar_vi vsip_mrowindex ( vsip_scalar_mi ) ;
 vsip_scalar_vi vsip_vget_vi ( const vsip_vview_vi*, vsip_index ) ;
 vsip_scalar_vi vsip_vsumval_bl ( const vsip_vview_bl* ) ;
 vsip_scalar_vi vsip_vmaxval_vi ( const vsip_vview_vi*, vsip_index* ) ;
