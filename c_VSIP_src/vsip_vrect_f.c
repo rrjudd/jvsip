@@ -30,7 +30,7 @@ void vsip_vrect_f(
    vsip_length n = r->length;
    vsip_stride cast = a->block->cstride,
    rrst = r->block->rstride,
-   trst = r->block->rstride;
+   trst = t->block->rstride;
    vsip_scalar_f 
    *apr = (vsip_scalar_f*) ((a->block->R->array) + cast * a->offset),
    *rp  = (vsip_scalar_f*) ((r->block->array) + rrst * r->offset),
