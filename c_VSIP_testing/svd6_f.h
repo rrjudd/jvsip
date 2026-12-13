@@ -41,7 +41,7 @@ static void svd6_f(void){
       VU_vprintm_f("12.10",s);
       {  /* check that A0 = U * B * V' */
          vsip_scalar_f chk = 1.0;
-         vsip_scalar_f lim = 1E-10;
+         vsip_scalar_f lim = 5 * FLT_EPSILON * sqrt(vsip_msumsqval_f(A0));
          vsip_mview_f *dif=vsip_mcreate_f(M,N,VSIP_ROW,VSIP_MEM_NONE);
          vsip_mview_f *out = vsip_mcreate_f(M,N,VSIP_ROW,VSIP_MEM_NONE);
          vsip_mview_f *Vt = vsip_mtransview_f(V);
