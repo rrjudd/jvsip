@@ -68,7 +68,7 @@
         vsip_cvalldestroy_f(a);
         vsip_valldestroy_mi(index);
         vsip_cmalldestroy_f(b);
-        vsip_malldestroy_f(chk_i);
+        vsip_mdestroy_f(chk_i);
         vsip_cmalldestroy_f(chk);
     }                                                       
     return;

@@ -40,9 +40,9 @@
        vsip_vview_mi *ans1 = vsip_vbind_mi(
                   vsip_blockbind_mi(ans_data1,1,VSIP_MEM_NONE),0,1,1);
        vsip_vview_mi *ans2 = vsip_vbind_mi(
-                  vsip_blockbind_mi(ans_data2,1,VSIP_MEM_NONE),0,1,6);
+                  vsip_blockbind_mi(ans_data2,6,VSIP_MEM_NONE),0,1,6);
        vsip_vview_mi *ans2_1 = vsip_vbind_mi(
-                  vsip_blockbind_mi(ans_data2_1,1,VSIP_MEM_NONE),0,1,6);
+                  vsip_blockbind_mi(ans_data2_1,6,VSIP_MEM_NONE),0,1,6);
 
        vsip_length check;
        vsip_scalar_mi c1,c2;

@@ -30,7 +30,7 @@
                   vsip_blockbind_mi(data_index,5,VSIP_MEM_NONE),0,1,5);
 
         vsip_cvview_d *ans = vsip_cvbind_d(
-                  vsip_cblockbind_d(data_ans_r,data_ans_i,9,VSIP_MEM_NONE),0,1,5);
+                  vsip_cblockbind_d(data_ans_r,data_ans_i,5,VSIP_MEM_NONE),0,1,5);
 
         vsip_cvview_d *c   = vsip_cvcreate_d(5,VSIP_MEM_NONE);
         vsip_cvview_d *chk = vsip_cvcreate_d(5,VSIP_MEM_NONE);
@@ -56,7 +56,7 @@
         vsip_valldestroy_mi(index);
         vsip_cvalldestroy_d(c);
         vsip_cvalldestroy_d(ans);
-        vsip_valldestroy_d(chk_i);
+        vsip_vdestroy_d(chk_i);
         vsip_cvalldestroy_d(chk);
     }                                                       
     return;
