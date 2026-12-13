@@ -70,7 +70,7 @@ static void firO_n3_N67_D3_f(void){
               0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.9,
               0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1, 0.0, 0.0};
        vsip_block_f *k_block = vsip_blockbind_f(k_data,5,VSIP_MEM_NONE);
-       vsip_block_f *in_block = vsip_blockbind_f((vsip_scalar_f*)NULL,201,VSIP_MEM_NONE);
+       vsip_block_f *in_block = vsip_blockbind_f((vsip_scalar_f*)NULL,N,VSIP_MEM_NONE);
        vsip_block_f *ans_block = vsip_blockbind_f(ans_data,201,VSIP_MEM_NONE);
        vsip_block_f *out_block = vsip_blockcreate_f(201,VSIP_MEM_NONE);
        vsip_vview_f *k = vsip_vbind_f(k_block,0,1,5);
