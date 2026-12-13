@@ -30,7 +30,7 @@ void vsip_vrandu_f(
       /*end define*/
       while(n-- > 0){
          X    = a * X + c;
-         *rp  = (vsip_scalar_f)X/(vsip_scalar_f)4294967296.0;
+         *rp  = (vsip_scalar_f)((X>>8) | 0x00000001)/(vsip_scalar_f)16777216.0;
          rp  += rst;
       }  
       state->X = X;

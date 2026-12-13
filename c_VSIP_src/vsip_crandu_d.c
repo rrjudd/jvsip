@@ -26,9 +26,9 @@ vsip_cscalar_d vsip_crandu_d(
                       c = state->c,
                       X = state->X;
       X    = a * X + c;
-      real = (vsip_scalar_d)X/4294967296.0;
+      real = ((vsip_scalar_d)X + 0.5)/4294967296.0;
       X    = a * X + c;
-      imag = (vsip_scalar_d)X/4294967296.0;
+      imag = ((vsip_scalar_d)X + 0.5)/4294967296.0;
       state->X = X;
    } else { /* portable generator */
       vsip_scalar_ue32 itemp;
