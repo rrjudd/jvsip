@@ -13,7 +13,7 @@ static void svd6_f(void){
    {
       vsip_index i;
       vsip_length M=50, N=100;
-      vsip_randstate *state=vsip_randcreate(4,1,0,VSIP_PRNG);      
+      vsip_randstate *state=vsip_randcreate(4,1,1,VSIP_PRNG);      
       vsip_vview_f *s = vsip_vcreate_f(((M > N) ? N : M),VSIP_MEM_NONE);
       vsip_sv_f *svd = vsip_svd_create_f(M,N,VSIP_SVD_UVFULL,VSIP_SVD_UVFULL);
       vsip_mview_f *A0 = vsip_mcreate_f(M,N,VSIP_ROW,VSIP_MEM_NONE);
