@@ -22,7 +22,7 @@
 
 static void vrect_f(vsip_vview_f* r, vsip_vview_f* t, vsip_cvview_f* a) {
    vsip_length n = r->length;
-   vsip_stride cast = a->block->cstride, rrst = r->block->rstride, trst = r->block->rstride;
+   vsip_stride cast = a->block->cstride, rrst = r->block->rstride, trst = t->block->rstride;
    vsip_scalar_f *apr = (vsip_scalar_f*) ((a->block->R->array) + cast * a->offset),
    *rp  = (vsip_scalar_f*) ((r->block->array) + rrst * r->offset),
    *tp  = (vsip_scalar_f*) ((t->block->array) + trst * t->offset);
