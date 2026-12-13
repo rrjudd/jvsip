@@ -43,7 +43,7 @@
       rm_freq=vsip_mcreate_f(Nsens,Nts,row,mem);
       m_gram=vsip_mcreate_f(Nsens,Nfreq,col,mem);
       rcfftm=vsip_rcfftmop_create_f(Nsens,Nts,1,row,0,0);
-      ccfftm=vsip_ccfftmip_create_f(Nsens,Nfreq,fftfwd,1,col,0,0);
+      ccfftm=vsip_ccfftmip_create_f(Nsens,Nfreq,1,fftfwd,col,0,0);
       ts_taper=vsip_vcreate_hanning_f(Nts, mem);
       array_taper=vsip_vcreate_hanning_f(Nsens,0);
    }
