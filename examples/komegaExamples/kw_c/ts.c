@@ -1,4 +1,7 @@
 #include"ts.h"
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
 
 static void VU_rowview_f(
           vsip_vview_f *v, 
@@ -30,6 +33,7 @@ int ts_init( ts_obj* ts, param_obj *param)
    ts->Dsens = param->Dsens;
    ts->Nsim_noise=param->Nsim_noise;
    ts->Fs = param->Fs;
+   ts->fir = NULL;
    if(kernel) ts->fir=vsip_fir_create_f(kernel,VSIP_NONSYM, 2*L,2,VSIP_STATE_SAVE,0,0);
    if(!ts->fir) retval++;
    ts->noise = vsip_vcreate_f(2*L,VSIP_MEM_NONE);
