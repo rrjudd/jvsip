@@ -62,7 +62,8 @@ static void cvrandu_f(
             state->X1++;
             state->X2++;
          }
-         *rpr  = (vsip_scalar_f)itemp/4294967296.0;
+         itemp = (itemp>>8) | 0x00000001;
+         *rpr  = (vsip_scalar_f)itemp/(vsip_scalar_f)16777216.0;
          rpr   += rst;
          state->X  = state->X * state->a + state->c;
          state->X1 = state->X1 * state->a1 + state->c1;
@@ -71,7 +72,8 @@ static void cvrandu_f(
             state->X1++;
             state->X2++;
          } 
-         *rpi  = (vsip_scalar_f)itemp/4294967296.0;
+         itemp = (itemp>>8) | 0x00000001;
+         *rpi  = (vsip_scalar_f)itemp/(vsip_scalar_f)16777216.0;
          rpi  += rst;
       }
    }
