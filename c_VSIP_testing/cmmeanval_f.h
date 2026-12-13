@@ -25,8 +25,8 @@ static void cmmeanval_f(void){
      printf("val = vsip_cmmeanval_f(a)\n matrix a\n");VU_cmprintm_f("8.6",a);
      printf("val = %f %+fi\n",vsip_real_f(val),vsip_imag_f(val));
      printf("right answer = %f %+fi\n",vsip_real_f(ans),vsip_imag_f(ans));
-     if(((vsip_real_f(val)-vsip_real_f(ans)) > .0001) ||
-     ((vsip_imag_f(val)-vsip_imag_f(ans)) > .0001))
+     if((fabs(vsip_real_f(val)-vsip_real_f(ans)) > .0001) ||
+     (fabs(vsip_imag_f(val)-vsip_imag_f(ans)) > .0001))
         printf("error\n");
      else
         printf("correct\n");

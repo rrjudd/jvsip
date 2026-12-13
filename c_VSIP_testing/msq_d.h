@@ -36,7 +36,7 @@ static void msq_d(void){
      printf("matrix a\n"); VU_mprintm_d("8.6",m1);
      printf("matrix b\n"); VU_mprintm_d("8.6",m2);
      printf("right answer\n"); VU_mprintm_d("8.4",ans);
-     vsip_msub_d(m2,ans,chk); vsip_mclip_d(chk,0.0001,0.0001,0,1,chk);
+     vsip_msub_d(m2,ans,chk); vsip_mmag_d(chk,chk); vsip_mclip_d(chk,0.0001,0.0001,0,1,chk);
      if(vsip_msumval_d(chk) > .5)
           printf("error\n");
      else
@@ -44,7 +44,7 @@ static void msq_d(void){
  
      printf("in place\n");
      vsip_msq_d(m1,m1);
-     vsip_msub_d(m1,ans,chk); vsip_mclip_d(chk,0.0001,0.0001,0,1,chk);
+     vsip_msub_d(m1,ans,chk); vsip_mmag_d(chk,chk); vsip_mclip_d(chk,0.0001,0.0001,0,1,chk);
      if(vsip_msumval_d(chk) > .5)
           printf("error\n");
      else
