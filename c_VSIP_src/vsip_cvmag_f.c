@@ -24,7 +24,7 @@ void (vsip_cvmag_f)(
   const vsip_vview_f* r) {
   { 
     /* register */ vsip_length n = r->length;
-    vsip_scalar_f s,ss;
+    vsip_scalar_f re,im,s;
     vsip_stride cast = a->block->cstride;
     vsip_scalar_f *ap_r = (vsip_scalar_f*) ((a->block->R->array) + cast * a->offset),
                   *rp  = (vsip_scalar_f*) ((r->block->array) + r->offset * r->block->rstride);
@@ -32,12 +32,14 @@ void (vsip_cvmag_f)(
     /* register */ vsip_stride ast = (cast * a->stride),
                                rst = r->stride * r->block->rstride;
     while(n-- > 0){
-       s = (vsip_scalar_f)((*ap_r > 0) ? *ap_r: -*ap_r) + ((*ap_i >0) ? *ap_i: -*ap_i);
-       ss = s * s;
-       if(ss == 0){
+       re = (*ap_r > 0) ? *ap_r : -*ap_r;
+       im = (*ap_i > 0) ? *ap_i : -*ap_i;
+       s = (re > im) ? re : im;
+       if(s == 0){
            *rp = 0;
        } else {
-           *rp = s * (vsip_scalar_f)sqrt((*ap_r * *ap_r)/ss + (*ap_i * *ap_i)/ss);
+           re /= s; im /= s;
+           *rp = s * (vsip_scalar_f)sqrt(re * re + im * im);
        }
        ap_r += ast; ap_i += ast; rp += rst;
     }
