@@ -11,13 +11,19 @@ int main(int argc, char** argv){
     kw_obj kw;
     ts_obj ts;
     vsip_mview_f *dtaIn, *gramOut;
+    if(vsip_init((void*)0)){
+        printf("vsip_init failed\n");
+        exit(-1);
+    }
     if(retval += param_read(argv[1],&param)){
         printf("Failed to read parameter file\n");
         exit(-1);
     }
     param_log(&param);
-    kw_init(&kw, &param);
-    ts_init(&ts, &param);
+    if(kw_init(&kw, &param) || ts_init(&ts, &param)){
+        printf("Failed to create the beamformer or time series objects\n");
+        exit(-1);
+    }
     /* simulate time series and beamform */
     Navg = (int) param.Navg;
     dtaIn = ts_instance(&ts);
@@ -61,5 +67,6 @@ int main(int argc, char** argv){
     kw_fin(&kw);
     ts_fin(&ts);
     param_free(&param);
+    vsip_finalize((void*)0);
     return retval;
 }
