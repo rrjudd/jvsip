@@ -1,8 +1,9 @@
 #include<vsip.h>
+#include<stdlib.h>
 
 vsip_index *vindexptr(void)
 {
-    vsip_index *idx=(vsip_index*) malloc(sizeof(vsip_scalar_mi));
+    vsip_index *idx=(vsip_index*) malloc(sizeof(vsip_index));
     return idx;
 }
 
