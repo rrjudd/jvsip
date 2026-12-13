@@ -76,7 +76,7 @@ static int llsqsol_f(void) {
    printf("\nATA * X ="); VU_mprintm_f("4.2",X);
    vsip_msub_f(ATXB,X,X);
    { 
-      float check = (float) vsip_msumval_f(X);
+      float check = (float) vsip_mmeansqval_f(X);
       if(fabs(check) < .0001)
          printf("check = %f\ncorrect\n",check);
       else
@@ -89,7 +89,7 @@ static int llsqsol_f(void) {
    printf("\nXBs = ");VU_mprintm_f("7.5",XBs);
    vsip_msub_f(Bs,XBs,X);
    { 
-      float check = (float) vsip_msumval_f(X);
+      float check = (float) vsip_mmeansqval_f(X);
       if(fabs(check) < .0001)
          printf("check = %f\ncorrect\n",check);
       else
@@ -103,7 +103,7 @@ static int llsqsol_f(void) {
    printf("\nX = ");VU_mprintm_f("7.5",X);
    vsip_msub_f(Bs,BX1s,X);
    { 
-      float check = (float) vsip_msumval_f(X);
+      float check = (float) vsip_mmeansqval_f(X);
       if(fabs(check) < .0001)
          printf("check = %f\ncorrect\n",check);
       else

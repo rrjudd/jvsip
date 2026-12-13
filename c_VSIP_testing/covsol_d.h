@@ -58,7 +58,7 @@ static int covsol_d(void) {
    printf("\nATA * X ="); VU_mprintm_d("4.2",BX);
    vsip_msub_d(B,BX,X);
    { 
-      float check = (float) vsip_msumval_d(X);
+      float check = (float) vsip_mmeansqval_d(X);
       if(fabs(check) < .0001)
          printf("check = %f\ncorrect\n",check);
       else
@@ -75,7 +75,7 @@ static int covsol_d(void) {
    printf("\nATA * X ="); VU_mprintm_d("4.2",BX);
    vsip_msub_d(B,BX,X);
    { 
-      float check = (float) vsip_msumval_d(X);
+      float check = (float) vsip_mmeansqval_d(X);
       if(fabs(check) < .0001)
          printf("check = %f\ncorrect\n",check);
       else
@@ -91,7 +91,7 @@ static int covsol_d(void) {
    printf("\nATA * X ="); VU_mprintm_d("4.2",BX);
    vsip_msub_d(B,BX,X);
    { 
-      float check = (float) vsip_msumval_d(X);
+      float check = (float) vsip_mmeansqval_d(X);
       if(fabs(check) < .0001)
          printf("check = %f\ncorrect\n",check);
       else
