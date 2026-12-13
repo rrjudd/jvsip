@@ -32,7 +32,7 @@ static void tcloneview_si(void){
       vsip_block_si         *b = vsip_blockcreate_si(200,VSIP_MEM_NONE);
       vsip_tview_si         *v = vsip_tbind_si(b,o,zs,zl,ys,yl,xs,xl);
       vsip_tview_si        *sv = vsip_tcloneview_si(v);
-      vsip_scalar_si chk = 0;
+      double chk = 0;
       int i,j,k;
       for(i=0; i< (int)zl; i++)
          for(j=0; j< (int)yl; j++)

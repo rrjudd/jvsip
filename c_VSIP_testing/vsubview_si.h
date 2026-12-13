@@ -23,7 +23,7 @@ static void vsubview_si(void){
       vsip_index          si = 2;
       vsip_length         sn = 5;
       vsip_vview_si       *sv = vsip_vsubview_si(v,si,sn);
-      vsip_scalar_si      chk = 0;
+      double      chk = 0;
       int i;
       for(i=0; i< (int)n; i++)
            vsip_vput_si(v,i,data[i]);

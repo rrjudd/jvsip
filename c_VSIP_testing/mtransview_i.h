@@ -30,7 +30,7 @@ static void mtransview_i(void){
       vsip_block_i         *b = vsip_blockcreate_i(100,VSIP_MEM_NONE);
       vsip_mview_i        *v = vsip_mbind_i(b,o,cs,m,rs,n);
       vsip_mview_i       *sv = vsip_mtransview_i(v);
-      vsip_scalar_i chk = 0;
+      double chk = 0;
       int i,j;
       vsip_scalar_i a;
       for(i=0; i< (int)m; i++){
@@ -43,7 +43,7 @@ static void mtransview_i(void){
          for(j=0; j< (int)n; j++){
             a = vsip_mget_i(sv,j,i);
             a -= data_r[i][j];
-            chk += a * a;
+            chk += (double)a * a;
          }
       }
       (chk > .0001) ?    printf("error \n") :
