@@ -19,8 +19,11 @@ int ts_init( ts_obj* ts, param_obj *param)
 {
    int retval = 0;
    if(param){
-   vsip_scalar_f L = 2 * param->Fs/(param->Nsens * param->Dsens/param->c) + param->Nts + 1;
+   double T = param->Nsens * param->Dsens/param->c; /* transit time across the array */
+   vsip_scalar_f L = 2 * param->Fs/T + param->Nts + 1;
    vsip_vview_f *kernel = vsip_vcreate_kaiser_f(6,1,0);
+   /* the noise views in ts_sim_noise reach sample 2 * Fs * T + Nts */
+   if(L < 2 * param->Fs * T + param->Nts + 2) L = 2 * param->Fs * T + param->Nts + 2;
    ts->Nsim_freqs=param->Nsim_freqs;
    ts->freqs = param->sim_freqs;
    ts->bearings = param->sim_bearings;
