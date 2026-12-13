@@ -36,13 +36,16 @@ static void ccfftip_f(void)
       vsip_cvattr_f xc_attr;
       vsip_cvattr_f xn_attr;
       vsip_vattr_f  xnir_attr;
+      vsip_vattr_f  xnrr_attr;
       vsip_cvgetattrib_f(xc,&xc_attr);
       vsip_cvgetattrib_f(xn,&xn_attr);
       vsip_vgetattrib_f(xni,&xnir_attr);
+      vsip_vgetattrib_f(xnr,&xnrr_attr);
 
       xc_attr.stride = -1;
       xn_attr.offset = 1;
-      xnir_attr.offset = 1;
+      xnir_attr.offset += xnir_attr.stride;
+      xnrr_attr.offset += xnrr_attr.stride;
       vsip_vramp_f(0,1,ramp_r);
       vsip_vfill_f(0,ramp_i);
       
@@ -52,10 +55,10 @@ static void ccfftip_f(void)
         enp = np[i]; npm = np[i] / 2 - 1; t = M_PI / enp;
         vsip_cvputlength_f(x,np[i]);
         xc_attr.length = npm; xc_attr.offset = np[i] -1;
-        xn_attr.length = npm; xnir_attr.length = npm;
+        xn_attr.length = npm; xnir_attr.length = npm; xnrr_attr.length = npm;
         vsip_cvputattrib_f(xc, &xc_attr);
         vsip_cvputattrib_f(xn, &xn_attr);
-        vsip_vputattrib_f(xni, &xnir_attr); vsip_vputattrib_f(xnr, &xnir_attr);
+        vsip_vputattrib_f(xni, &xnir_attr); vsip_vputattrib_f(xnr, &xnrr_attr);
         vsip_cvput_f(x,0,vsip_cmplx_f((enp -1.0)/2.0,0));
         n2 = np[i] / 2; vsip_cvput_f(x,n2,vsip_cmplx_f(-0.5,0));
         vsip_vramp_f(t,t,xni);
