@@ -41,10 +41,10 @@ static void cvrandu_d(
       vsip_scalar_d *rpi = (r->block->I->array) + r->offset * r->block->cstride;
       while(n-- > 0){
          X    = a * X + c;
-         *rpr  = (vsip_scalar_d)X/4294967296.0;
+         *rpr  = ((vsip_scalar_d)X + 0.5)/4294967296.0;
          rpr  += rst;
          X    = a * X + c;
-         *rpi  = (vsip_scalar_d)X/4294967296.0;
+         *rpi  = ((vsip_scalar_d)X + 0.5)/4294967296.0;
          rpi  += rst;
       }  
       state->X = X;

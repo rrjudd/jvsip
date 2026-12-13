@@ -31,10 +31,10 @@ void vsip_cvrandu_f(
       vsip_scalar_f *rpi = (r->block->I->array) + r->offset * r->block->cstride;
       while(n-- > 0){
          X    = a * X + c;
-         *rpr  = (vsip_scalar_f)X/(vsip_scalar_f)4294967296.0;
+         *rpr  = (vsip_scalar_f)((X>>8) | 0x00000001)/(vsip_scalar_f)16777216.0;
          rpr  += rst;
          X    = a * X + c;
-         *rpi  = (vsip_scalar_f)X/(vsip_scalar_f)4294967296.0;
+         *rpi  = (vsip_scalar_f)((X>>8) | 0x00000001)/(vsip_scalar_f)16777216.0;
          rpi  += rst;
       }  
       state->X = X;

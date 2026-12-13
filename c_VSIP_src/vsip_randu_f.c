@@ -25,7 +25,7 @@ vsip_scalar_f vsip_randu_f(
                       X = state->X;
       X    = a * X + c;
       state->X = X;
-      return ((vsip_scalar_f)X/(vsip_scalar_f)4294967296.0);
+      return ((vsip_scalar_f)((X>>8) | 0x00000001)/(vsip_scalar_f)16777216.0);
    } else { /* portable generator */
       vsip_scalar_ue32 itemp;
       state->X  = state->X * state->a + state->c;

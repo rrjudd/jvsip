@@ -39,7 +39,7 @@ static void vrandu_d(
       /*end define*/
       while(n-- > 0){
          X    = a * X + c;
-         *rp  = (vsip_scalar_d)X/4294967296.0;
+         *rp  = ((vsip_scalar_d)X + 0.5)/4294967296.0;
          rp  += rst;
       }  
       state->X = X;
