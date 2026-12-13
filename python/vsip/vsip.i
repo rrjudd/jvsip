@@ -20,7 +20,7 @@ typedef enum { VSIP_MAT_LSIDE = 0, VSIP_MAT_RSIDE =1 } vsip_mat_side;
 typedef enum { VSIP_QRD_NOSAVEQ = 0, VSIP_QRD_SAVEQ  = 1, VSIP_QRD_SAVEQ1 = 2 } vsip_qrd_qopt;
 typedef enum { VSIP_FFT_FWD = -1, VSIP_FFT_INV = +1 } vsip_fft_dir;
 typedef enum { VSIP_FFT_IP = 0, VSIP_FFT_OP = 1 } vsip_fft_place;
-typedef enum { VSIP_ALG_SPACE = 0, VSIP_ALG_TIME  = 1, VSIP_ALG_NOISE = 2 } vsip_alg_hint;
+typedef enum { VSIP_ALG_TIME  = 0, VSIP_ALG_SPACE = 1, VSIP_ALG_NOISE = 2 } vsip_alg_hint;
 typedef enum { VSIP_TR_LOW = 0, VSIP_TR_UPP = 1 } vsip_mat_uplo;
 typedef enum { VSIP_SVD_UVNOS = 0, VSIP_SVD_UVFULL = 1, VSIP_SVD_UVPART = 2 } vsip_svd_uv;
 typedef enum { VSIP_NONSYM = 0, VSIP_SYM_EVEN_LEN_ODD = 1, VSIP_SYM_EVEN_LEN_EVEN  = 2 } vsip_symmetry;
