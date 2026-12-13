@@ -77,10 +77,18 @@ void (vsip_cvsqrt_d)(
                   *rpi = (vsip_scalar_d)sqrt(0.5 * -*api);
                   *rpr = - *rpi; }
              } else {
-                vsip_scalar_d mag = (vsip_scalar_d)sqrt(0.5 * 
-                     ((vsip_scalar_d)sqrt(*apr * *apr + *api * *api) 
-                     + ((*apr > 0) ? *apr : -*apr)));
-                vsip_scalar_d s   = *api/( 2.0 * mag);
+                vsip_scalar_d x = (*apr > 0) ? *apr : -*apr,
+                              y = (*api > 0) ? *api : -*api,
+                              sc = 1.0, mag, s;
+                vsip_scalar_d m = (x > y) ? x : y;
+                if(m > 1e150 || m < 1e-150){ /* scale by an even power of two so x*x + y*y cannot overflow or underflow */
+                   int e;
+                   frexp(m,&e); e -= e & 1;
+                   sc = (vsip_scalar_d)ldexp(1.0,e/2);
+                   x = (vsip_scalar_d)ldexp(x,-e); y = (vsip_scalar_d)ldexp(y,-e);
+                }
+                mag = sc * (vsip_scalar_d)sqrt(0.5 * ((vsip_scalar_d)sqrt(x * x + y * y) + x));
+                s   = *api/( 2.0 * mag);
                 if(*apr < 0.0) {
                    if(*api < 0.0) {
                       *rpr = -s; *rpi = - mag;
